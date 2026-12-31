@@ -4,11 +4,10 @@
 
 **使用说明**
 1. 安装
-Edge / Chrome（未测试）：用onenav-edge
-
-Firefox：用onenav-firefox
-Edge / Chrome：打开 edge://extensions（Chrome 用 chrome://extensions）→ 打开「开发人员模式」→「加载解压缩的扩展」→ 选择本扩展解压后的文件夹。
-Firefox：打开 about:debugging#/runtime/this-firefox →「临时载入附加组件」→ 选择文件夹里的 manifest.json。临时载入在重启浏览器后会失效；要长期使用需要打包签名，或在 Firefox Developer Edition / Nightly 里把 xpinstall.signatures.required 设为 false 后安装 xpi。
+Edge / Chrome（未测试）：用onenav-edge；
+Firefox：用onenav-firefox；
+Edge / Chrome：打开 edge://extensions（Chrome 用 chrome://extensions）→ 打开「开发人员模式」→「加载解压缩的扩展」→ 选择本扩展解压后的文件夹；
+Firefox：打开 about:debugging#/runtime/this-firefox →「临时载入附加组件」→ 选择文件夹里的 manifest.json；临时载入在重启浏览器后会失效；要长期使用需要打包签名，或在 Firefox Developer Edition / Nightly 里把 xpinstall.signatures.required 设为 false 后安装 xpi。
 
 3. 收藏一个页面
 点工具栏上的 OneNav 图标，或按 Ctrl + Shift + Y（可在扩展快捷键设置里改）：标题、链接、描述会自动填好，选分类 → 调整权重和公开状态 → 点「收藏到 OneNav」。
