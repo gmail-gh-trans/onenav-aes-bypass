@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>OneNav 快捷收藏 · 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="page-head">
+      <div class="head-left">
+        <img class="logo" src="icons/icon128.png" alt="">
+        <div>
+          <h1>OneNav 快捷收藏</h1>
+          <p class="sub">把网页一键收藏到你自己部署的 OneNav</p>
+        </div>
+      </div>
+      <button id="openSiteBtn" class="btn ghost" type="button">打开我的导航页</button>
+    </header>
+
+    <div id="status" class="banner" hidden></div>
+
+    <section class="card">
+      <h2>连接配置</h2>
+      <p class="card-desc">在 OneNav 后台「系统设置 → 获取 API」里可以拿到站点地址和 Token。</p>
+
+      <div class="form">
+        <div class="field">
+          <label class="label" for="site">服务器地址</label>
+          <input id="site" type="text" placeholder="例如 https://nav.example.com 或 https://example.com/onenav" spellcheck="false">
+          <p class="hint">粘贴完整网址、带 <code>index.php</code> 的地址都可以，会自动整理。</p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="token">API Token</label>
+          <input id="token" type="text" placeholder="32 位字符，例如 8f14e45fceea167a5a36dedd4bea2543" spellcheck="false">
+          <p class="hint">如果后台里 Token 是空的，先点「生成 SecretKey」，再复制 Token。</p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="paste">一键粘贴（可选）</label>
+          <textarea id="paste" rows="3" spellcheck="false" placeholder="把后台或旧插件里复制出来的配置整段粘进来，点右侧「识别」自动拆出地址和 Token"></textarea>
+          <div class="paste-row">
+            <button id="pasteBtn" class="btn ghost small" type="button">识别这段配置</button>
+            <span class="hint inline">支持 JSON、key=value、带说明文字的混合内容</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-actions">
+        <button id="testBtn" class="btn ghost" type="button">测试连接</button>
+        <button id="saveBtn" class="btn primary" type="button">保存设置</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>快速收藏默认值</h2>
+      <p class="card-desc">右键菜单「收藏到 OneNav」会用这里的设置，弹窗打开时也会作为默认选中值。</p>
+
+      <div class="form grid-2">
+        <div class="field">
+          <div class="label-row">
+            <label class="label" for="defaultCat">默认分类</label>
+            <button id="refreshCatBtn" class="link-btn" type="button">刷新分类</button>
+          </div>
+          <select id="defaultCat">
+            <option value="">（先保存连接配置，再刷新分类）</option>
+          </select>
+          <p id="catHint" class="hint" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="defaultWeight">默认权重</label>
+          <input id="defaultWeight" type="number" min="0" max="9999" step="1" value="0">
+          <p class="hint">数字越大越靠前，0 表示不特殊排序。</p>
+        </div>
+      </div>
+
+      <label class="switch-row">
+        <input id="defaultPublic" type="checkbox" checked>
+        <span class="switch" aria-hidden="true"></span>
+        <span>默认公开显示（关闭则默认收藏为私有链接）</span>
+      </label>
+
+      <div class="card-actions">
+        <button id="saveBtn2" class="btn primary" type="button">保存设置</button>
+      </div>
+    </section>
+
+    <section class="card help">
+      <h2>使用说明</h2>
+
+      <div class="help-block">
+        <h3>1. 安装</h3>
+        <ul>
+          <li><b>Edge / Chrome：</b>打开 <code>edge://extensions</code>（Chrome 用 <code>chrome://extensions</code>）→ 打开「开发人员模式」→「加载解压缩的扩展」→ 选择本扩展解压后的文件夹。</li>
+          <li><b>Firefox：</b>打开 <code>about:debugging#/runtime/this-firefox</code> →「临时载入附加组件」→ 选择文件夹里的 <code>manifest.json</code>。临时载入在重启浏览器后会失效；要长期使用需要打包签名，或在 Firefox Developer Edition / Nightly 里把 <code>xpinstall.signatures.required</code> 设为 <code>false</code> 后安装 xpi。</li>
+        </ul>
+      </div>
+
+      <div class="help-block">
+        <h3>2. 收藏一个页面</h3>
+        <ul>
+          <li>点工具栏上的 OneNav 图标，或按 <span class="kbd">Ctrl + Shift + Y</span>（可在扩展快捷键设置里改）：标题、链接、描述会自动填好，选分类 → 调整权重和公开状态 → 点「收藏到 OneNav」。</li>
+          <li>更快的做法：在网页上点右键 →「收藏到 OneNav」，直接按默认分类、默认权重和默认可见性保存，结果会弹出系统通知。</li>
+          <li>弹窗里保存成功不弹系统通知，而是在按钮下方显示「已收藏到「分类」」，按钮变成「已收藏 ✓」，稍后恢复成「再收藏一次」。</li>
+        </ul>
+      </div>
+
+      <div class="help-block">
+        <h3>3. 快捷键没反应怎么办</h3>
+        <ul>
+          <li>先看弹窗底部显示的按键：如果显示「未设置快捷键」，说明浏览器没采用默认的 <span class="kbd">Ctrl + Shift + Y</span>（被其他扩展或浏览器自身占用了）。</li>
+          <li><b>Edge / Chrome：</b>打开 <code>edge://extensions/shortcuts</code>（Chrome 是 <code>chrome://extensions/shortcuts</code>），找到「OneNav 快捷收藏 → 打开 OneNav 快捷收藏」，点输入框按下新的组合键即可。</li>
+          <li><b>Firefox：</b><code>Ctrl + Shift + Y</code> 是浏览器「下载」的保留快捷键，必然被拒绝。到 <code>about:addons</code> → 齿轮图标 →「管理扩展快捷键」里改一个，例如 <span class="kbd">Alt + Shift + O</span>。</li>
+          <li>重新加载扩展后如果快捷键失效，重复上面步骤重新设置一次即可。</li>
+        </ul>
+      </div>
+
+      <div class="help-block">
+        <h3>4. 常见问题</h3>
+        <ul>
+          <li><b>提示"被浏览器校验（aes.js / __test）拦住"：</b>这是 ProFreeHost / InfinityFree 这类免费主机的强制校验，不能关闭。插件会自动开一个后台标签页帮你完成校验再重试；如果仍失败，请手动打开一次站点、等页面加载完，再回来点测试，并确认浏览器没有禁用 Cookie、不在无痕窗口里。</li>
+          <li><b>提示 Token 不正确：</b>去后台「系统设置 → 获取 API」重新复制。Token 与用户名绑定，换用户名后要重新获取。</li>
+          <li><b>分类里看不到刚建的分类：</b>OneNav 有缓存，点弹窗里的「刷新」或设置页的「刷新分类」即可。</li>
+          <li><b>网站用的是自签名 HTTPS 证书：</b>先在浏览器里手动打开一次站点并信任证书，扩展才能访问。</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="page-foot">配置只保存在本机浏览器中，Token 不会上传到任何第三方服务。</footer>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
