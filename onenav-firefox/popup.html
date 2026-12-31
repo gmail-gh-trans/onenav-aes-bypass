@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>OneNav 快捷收藏</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img class="logo" src="icons/icon32.png" alt="">
+      <span class="brand-name">OneNav</span>
+      <span class="brand-sub">快捷收藏</span>
+    </div>
+    <div class="topbar-actions">
+      <button id="openSiteBtn" class="icon-btn" type="button" title="打开我的导航页">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8.5 8.5M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+      </button>
+      <button id="optionsBtn" class="icon-btn" type="button" title="设置">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.1A1.7 1.7 0 0 0 15.1 4.7a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9v.06a1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1.03z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="setupView" class="view" hidden>
+      <p class="setup-title">还没连接你的 OneNav</p>
+      <p class="setup-desc">填写服务器地址和 API Token 之后，就能把任意页面一键收藏。</p>
+      <button id="setupBtn" class="btn primary" type="button">去填写配置</button>
+      <p class="setup-tip">地址与 Token 在「OneNav 后台 → 系统设置 → 获取 API」里。</p>
+    </section>
+
+    <section id="formView" class="view" hidden>
+      <form id="addForm" autocomplete="off" novalidate>
+        <div class="field">
+          <label class="label" for="title">标题</label>
+          <input id="title" type="text" maxlength="200" placeholder="页面标题">
+        </div>
+
+        <div class="field">
+          <label class="label" for="url">链接</label>
+          <input id="url" type="text" placeholder="https://">
+        </div>
+
+        <div class="field">
+          <div class="label-row">
+            <label class="label" for="cat">分类</label>
+            <button id="refreshCatBtn" class="link-btn" type="button">刷新</button>
+          </div>
+          <select id="cat"></select>
+          <p id="catHint" class="field-hint" hidden></p>
+        </div>
+
+        <div class="field">
+          <label class="label" for="desc">描述</label>
+          <textarea id="desc" rows="2" maxlength="500" placeholder="可选，方便以后搜索"></textarea>
+        </div>
+
+        <div class="row">
+          <div class="field field-inline">
+            <label class="label" for="weight">权重</label>
+            <input id="weight" type="number" step="1" min="0" max="9999" value="0">
+          </div>
+          <label class="switch-row">
+            <input id="isPublic" type="checkbox" checked>
+            <span class="switch" aria-hidden="true"></span>
+            <span class="switch-text">公开显示</span>
+          </label>
+        </div>
+
+        <button id="saveBtn" class="btn primary" type="submit">收藏到 OneNav</button>
+        <p id="status" class="status" hidden></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span id="siteLabel" class="foot-site">—</span>
+    <span id="shortcutLabel" class="kbd">Ctrl+Shift+Y</span>
+  </footer>
+
+  <script src="api.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

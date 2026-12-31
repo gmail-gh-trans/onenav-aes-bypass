@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "OneNav 快捷收藏",
+  "version": "1.0.4",
+  "description": "把当前页面一键收藏到自建 OneNav：可选分类、描述、公开/私有、权重，并支持右键快速收藏。",
+  "permissions": ["storage", "activeTab", "scripting", "contextMenus", "notifications"],
+  "host_permissions": ["http://*/*", "https://*/*"],
+  "action": {
+    "default_title": "OneNav 快捷收藏",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "scripts": ["api.js", "background.js"]
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "commands": {
+    "quick-add": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+Y"
+      },
+      "description": "打开 OneNav 快捷收藏"
+    }
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "onenav-quick-save@local",
+      "strict_min_version": "109.0"
+    }
+  }
+}
